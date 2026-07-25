@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">PPhoneInfo</string>
+    <string name="loading_os_info">Loading OS info...</string>
+    <string name="share_os_info">Share OS Info</string>
+</resources>
