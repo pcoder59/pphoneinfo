@@ -2,12 +2,36 @@ package com.example.pphoneinfo
 
 import android.content.Intent
 import android.os.Build
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import java.util.Locale
+
 
 class MainActivity : AppCompatActivity() {
+    fun getSkinName(): String {
+        val manufacturer = Build.MANUFACTURER.lowercase(Locale.getDefault())
+
+        if (manufacturer == "xiaomi" || manufacturer == "redmi" || manufacturer == "poco") {
+            // Distinguishing MIUI vs HyperOS strictly requires SystemProperties
+            // Fallback assumption for newer devices (2024+):
+            if (Build.VERSION.SDK_INT >= 34) return "HyperOS"
+            return "MIUI"
+        }
+        if (manufacturer == "samsung") return "One UI"
+        if (manufacturer == "oppo" || manufacturer == "realme") return "ColorOS" // Realme UI is based on ColorOS
+
+        if (manufacturer == "vivo") return "Funtouch OS" // Or OriginOS in China
+
+        if (manufacturer == "oneplus") return "OxygenOS" // Or ColorOS on newer models
+
+        if (manufacturer == "nothing") return "Nothing OS"
+        if (manufacturer == "motorola") return "My UX"
+
+        return "Stock Android"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -20,6 +44,7 @@ class MainActivity : AppCompatActivity() {
             Device Model: ${Build.MODEL}
             Android Version: ${Build.VERSION.RELEASE}
             SDK Version: ${Build.VERSION.SDK_INT}
+            Manufacturer OS: ${getSkinName()}
             Brand: ${Build.BRAND}
             Product: ${Build.PRODUCT}
             Hardware: ${Build.HARDWARE}
