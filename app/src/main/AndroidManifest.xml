@@ -21,6 +21,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".OsInfoActivity"
+            android:exported="false">
+        </activity>
+
     </application>
 
 </manifest>

@@ -2,4 +2,5 @@
     <string name="app_name">PPhoneInfo</string>
     <string name="loading_os_info">Loading OS info...</string>
     <string name="share_os_info">Share OS Info</string>
+    <string name="see_phone_os_information">See Phone OS Information</string>
 </resources>
